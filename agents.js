@@ -1,0 +1,1 @@
+(async()=>{const d=await api('/api/agents');agents.innerHTML=d.map(a=>`<div class="card"><h3>${a.Agent_Name}</h3><p>${pills(a.Skills.split(',').map(x=>x.trim()))}</p><p><b>${a.Availability_Status}</b> · ${a.Experience_Years} years</p><p>Workload ${a.Current_Open_Tickets}/${a.Maximum_Capacity}</p></div>`).join('')})()

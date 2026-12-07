@@ -1,356 +1,81 @@
 # AI-Based Intelligent Helpdesk Ticket Routing and Resolution System
 
-An intelligent full-stack Helpdesk Management System that uses **Machine Learning, Natural Language Processing (NLP), and recommendation techniques** to analyze support tickets and recommend the most suitable support agents.
+A local Flask + SQLite + scikit-learn college project with three role-based workflows: **User**, **Ticket Assigner**, and **Support Agent**.
 
-The primary objective of the project is to reduce incorrect ticket assignments, unresolved tickets, workload imbalance, and resolution time by helping the helpdesk assign the **right ticket to the right agent**.
+## Demo accounts
 
----
+These accounts are created automatically on first startup. Passwords are stored in SQLite only as Werkzeug hashes.
 
-## Project Overview
+- User: `user@helpdesk.com` / `User@123`
+- Ticket Assigner: `assigner@helpdesk.com` / `Assign@123`
+- Agent 1: `agent1@helpdesk.com` / `Agent@123`
+- Agent 2: `agent2@helpdesk.com` / `Agent@123`
+- Agent 3: `agent3@helpdesk.com` / `Agent@123`
 
-Traditional helpdesk systems may assign tickets manually or using simple category-based routing. This can result in:
+Normal Sign Up always creates a **User** account; it cannot create privileged Assigner or Agent roles.
 
-- Tickets being assigned to agents without the required skills
-- Increased ticket resolution time
-- Unnecessary ticket reassignment
-- Uneven workload distribution
-- Tickets remaining unresolved
-- Underutilization of historical ticket-resolution knowledge
+## Role workflow
 
-This project introduces an intelligent ticket-routing system.
+1. User signs in and creates a ticket.
+2. TF-IDF + Logistic Regression predicts its category; skill rules identify required skills.
+3. Ticket is saved as **Waiting for Assignment**.
+4. Assigner opens the Unassigned queue and sees the AI Top 3 agents using skill match, similar-ticket experience, success, workload/availability and experience.
+5. Assigner makes the final choice. Assignment and reassignment history is saved.
+6. Only the selected support agent sees the ticket in their agent dashboard.
+7. Agent clicks **Start Working**, adds resolution notes, and marks it **Resolved**.
+8. User logs back in and sees the assigned agent, status and resolution in My Tickets.
 
-When a user submits a support ticket, the system:
+## Run on Windows / VS Code
 
-1. Analyzes the ticket description
-2. Predicts the ticket category
-3. Identifies the technical skills required
-4. Searches for similar previously resolved tickets
-5. Evaluates available support agents
-6. Recommends the **Top 3 most suitable agents**
-7. Provides a suitability score and explanation for each recommendation
-8. Allows the Ticket Assigner to make the final assignment
-9. Sends the ticket to the selected Support Agent
-10. Allows the agent to accept, work on, and resolve the ticket
-11. Allows the original user to track the complete ticket lifecycle
+Open the folder containing `app.py` in VS Code, then run:
 
-The system follows a **human-in-the-loop approach**: AI recommends suitable agents, but the Ticket Assigner makes the final assignment decision.
-
----
-
-# Main Workflow
-
-```text
-User Raises Ticket
-        |
-        v
-Ticket Title + Description + Priority
-        |
-        v
-AI / NLP Analysis
-        |
-        +----> Ticket Category Prediction
-        |
-        +----> Required Skill Detection
-        |
-        +----> Similar Ticket Retrieval
-        |
-        v
-Agent Recommendation Engine
-        |
-        v
-Top 3 Suitable Agents
-        |
-        v
-Ticket Assigner
-        |
-        v
-Selects One Recommended Agent
-        |
-        v
-Selected Support Agent
-        |
-        v
-Accept Ticket
-        |
-        v
-Start Working
-        |
-        v
-Resolve Ticket
-        |
-        v
-User Sees Final Status & Resolution
+```bash
+pip install -r requirements.txt
+python app.py
 ```
 
----
-
-# User Roles
-
-The application contains three separate role-based interfaces.
-
-## 1. User / Customer
+Open `http://127.0.0.1:5000`.
 
-The User can:
-
-- Create an account
-- Login as User
-- Raise support tickets
-- Enter ticket title and description
-- Select ticket priority
-- View AI analysis
-- Track submitted tickets
-- View ticket status
-- View assigned support agent
-- View final resolution
-- Access only their own tickets
+The included historical CSV data and trained models are already present. To regenerate them deliberately, run `python generate_data.py` and `python train_model.py` before starting the app.
 
-Typical workflow:
+## Main technologies
 
-```text
-Login
-→ Create Ticket
-→ Submit Ticket
-→ Waiting for Assignment
-→ Assigned
-→ In Progress
-→ Resolved
-```
+Python, Flask, SQLite, Pandas, NumPy, scikit-learn, Joblib, HTML, CSS, JavaScript and Chart.js.
 
----
+## Security / access control
 
-## 2. Ticket Assigner
+Passwords use Werkzeug hashing. Flask sessions store login state. Role-protected routes prevent users, assigners and agents from opening each other's private pages. User ticket details are ownership checked; agent ticket routes only return tickets assigned to that agent; only the Assigner can assign/reassign tickets.
 
-The Ticket Assigner acts as the human decision-maker between the AI recommendation system and support agents.
+## Role selector and workflow (updated)
+The login screen now requires choosing **User / Customer**, **Ticket Assigner**, or **Support Agent** before entering credentials. The selected role must match the account role.
 
-The Assigner can:
+- User: creates tickets and tracks only their own tickets.
+- Ticket Assigner: receives new unassigned tickets, reviews AI Top-3 recommendations, and makes the final assignment.
+- Support Agent: receives only tickets assigned to that agent, starts work, enters resolution notes, and resolves them.
 
-- View newly submitted/unassigned tickets
-- Open ticket details
-- View predicted ticket category
-- View required technical skills
-- View similar resolved tickets
-- View suggested resolutions
-- View the AI-generated Top 3 agents
-- Compare suitability percentages
-- View agent skills
-- View agent email/ID
-- View relevant experience
-- View current workload
-- Assign a ticket to one of the recommended agents
-- Monitor tickets
-- Monitor at-risk tickets
-- Reassign tickets when necessary
-- View analytics
+A user-submitted ticket is saved as `Waiting for Assignment`, appears in the assigner's Unassigned queue, and after assignment appears in the chosen agent's Assigned Tickets inbox. Status/resolution updates then appear back in the user's My Tickets view.
 
-AI provides recommendations, but the **Ticket Assigner makes the final assignment decision**.
+The recommendation score was also revised to reduce ties. It now combines continuous skill-text similarity, exact required-skill coverage, similar-ticket experience, category-specific resolved-ticket experience, historical success, workload/capacity, availability, and experience. Scores are calculated from each agent's own profile/history rather than adding arbitrary random differences.
 
----
 
-## 3. Support Agent
+## Similar-ticket comparison fix
+Similar resolved tickets now use blended word/phrase TF-IDF and character n-gram cosine similarity, deduplicate repeated historical cases, and display distinct two-decimal similarity scores for more useful comparison.
 
-Each support agent has an individual login account.
+## Role accounts (updated)
+There are no demo credentials displayed or auto-created in this version. Use **Sign Up** to create a User, Ticket Assigner, or Support Agent account. When creating an Agent account, enter comma-separated technical skills; these become part of that agent's recommendation profile. At login, select the same role used during signup. Role-protected Flask routes keep the three interfaces separate.
 
-The Support Agent can:
+## Recommendation comparison
+The Ticket Assigner sees the Top 3 agents with separate suitability percentages plus skills, relevant-category resolved-ticket experience, current workload, and a generated explanation. Scores are computed from skill coverage/TF-IDF similarity, similar-ticket history, category expertise, historical success, workload/availability, and experience; no random offsets are used to force differences.
 
-- Login using their agent email
-- View only tickets assigned to them
-- Accept assigned tickets
-- Start working on tickets
-- Update ticket status
-- Enter resolution notes
-- Mark tickets as resolved
-- View their assigned workload
+## Historical agent login accounts
+On startup, every historical agent is linked to a real Support Agent login while preserving the same Agent ID used by recommendations and assignments.
 
-Ticket lifecycle:
+- `A001` / Agent 1 -> `agent1@helpdesk.com`
+- `A002` / Agent 2 -> `agent2@helpdesk.com`
+- ...
+- `A029` / Agent 29 -> `agent29@helpdesk.com`
+- `A030` / Agent 30 -> `agent30@helpdesk.com`
 
-```text
-Pending Agent Acceptance
-        ↓
-Accepted / Assigned
-        ↓
-In Progress
-        ↓
-Resolved
-```
+Password for all automatically linked historical agent accounts: `Agent@123`
 
----
-
-# Historical Agent Login Accounts
-
-Historical agents are connected to login accounts so that an agent recommended by the AI can also log into the system and receive the assigned ticket.
-
-For example:
-
-```text
-Agent 29
-Agent ID: A029
-Email: agent29@helpdesk.com
-```
-
-For the project/demo environment, agent accounts use:
-
-```text
-Password: Agent@123
-```
-
-Example:
-
-```text
-Email: agent29@helpdesk.com
-Password: Agent@123
-Role: Support Agent
-```
-
-> **Note:** These shared credentials are intended only for local demonstration/testing. A production deployment should require unique strong passwords, password reset flows, secrets management, HTTPS, CSRF protection, rate limiting, and additional authentication controls.
-
----
-
-# AI / Machine Learning Methodology
-
-The project uses simple and explainable Machine Learning and NLP techniques.
-
-## 1. TF-IDF
-
-**TF-IDF (Term Frequency–Inverse Document Frequency)** converts ticket text into numerical features.
-
-Ticket descriptions such as:
-
-```text
-VPN authentication fails after password change
-```
-
-cannot directly be processed by a traditional machine-learning classifier.
-
-TF-IDF converts important words into numerical representations.
-
-Words such as:
-
-```text
-VPN
-Authentication
-Password
-Network
-```
-
-receive meaningful feature values based on their importance within the dataset.
-
----
-
-## 2. Logistic Regression
-
-A **Logistic Regression classifier** is used for automatic ticket category prediction.
-
-Flow:
-
-```text
-Ticket Title + Description
-        ↓
-TF-IDF Vectorization
-        ↓
-Numerical Feature Vector
-        ↓
-Logistic Regression
-        ↓
-Predicted Category
-```
-
-Example:
-
-```text
-Input:
-"VPN authentication fails after password change"
-
-Predicted Category:
-Network
-```
-
-Possible categories include:
-
-- Account
-- Cloud
-- Database
-- Email
-- Hardware
-- Network
-- Security
-- Software
-
----
-
-# Required Skill Detection
-
-After predicting the ticket category, the system identifies the technical skills required to resolve the ticket.
-
-The system combines:
-
-- Predicted ticket category
-- Technical keywords
-- Skill mappings
-
-Example:
-
-```text
-Ticket:
-VPN authentication error after changing password
-
-Required Skills:
-- VPN
-- Networking
-- Authentication
-- Password Management
-```
-
----
-
-# Intelligent Agent Recommendation
-
-The main feature of the project is the **Top 3 Agent Recommendation System**.
-
-The recommendation engine evaluates agents using several factors, including:
-
-- Required skill match
-- Similar/relevant ticket experience
-- Historical resolution performance
-- Current workload
-- Maximum workload capacity
-- Availability
-- Technical experience
-
-The system produces different suitability percentages for different agents.
-
-Example:
-
-```text
-#1 Agent 29 — 58.9%
-#2 Agent 12 — 52.4%
-#3 Agent 07 — 46.8%
-```
-
-The scores are calculated from agent/ticket characteristics and are not randomly generated.
-
----
-
-# Explainable Recommendations
-
-The system does not only display an agent score.
-
-It also explains why an agent was recommended.
-
-Example:
-
-```text
-Agent 29
-Suitability: 58.9%
-
-Skills:
-Authentication, Cloud, Cybersecurity,
-Networking, Password Management, VPN
-
-Current Workload:
-7 / 9
-
-Reason:
-Matches 4/5 required skills,
-has experience resolving Network tickets,
-has strong historical resolution performance,
-is
+The Ticket Assigner's Top-3 cards show both the Agent ID and login email. When the assigner assigns a ticket to one of these agents, logging in as Support Agent with that exact email opens the same agent profile, so the ticket appears under **My Assigned Tickets**.

@@ -1,0 +1,31 @@
+Agent_ID,Agent_Name,Skills,Experience_Years,Availability_Status,Current_Open_Tickets,Maximum_Capacity,Total_Tickets_Resolved,Resolution_Success_Rate,Customer_Satisfaction_Avg,Average_Resolution_Time
+A001,Agent 01,"Azure, Database, Software Installation, Windows",10,Busy,0,9,303,0.827,4.34,15.4
+A002,Agent 02,"AWS, Active Directory, Authentication, Email, SQL",4,Busy,5,12,469,0.799,4.69,16.1
+A003,Agent 03,"Authentication, Networking, Password Management, Troubleshooting, Windows",4,Available,4,12,318,0.953,4.03,13.8
+A004,Agent 04,"Authentication, DNS, Email, Microsoft 365, Windows",3,Available,6,9,650,0.824,3.95,18.5
+A005,Agent 05,"Authentication, Hardware, Microsoft 365, Password Management, Troubleshooting",8,Available,7,9,222,0.829,4.29,10.9
+A006,Agent 06,"Authentication, Database, Password Management, VPN",2,Available,5,7,512,0.899,4.04,15.9
+A007,Agent 07,"AWS, Azure, Cybersecurity, Hardware, Microsoft 365, VPN",9,Available,5,6,599,0.902,3.71,18.4
+A008,Agent 08,"AWS, Database, Networking, Troubleshooting, Windows",4,Busy,1,10,577,0.943,4.87,15.0
+A009,Agent 09,"Azure, DNS, Email, Hardware, Networking, VPN",4,Busy,2,6,647,0.826,3.81,8.1
+A010,Agent 10,"DNS, Email, Hardware, Microsoft 365, Troubleshooting, VPN",10,Available,7,10,564,0.941,3.77,8.5
+A011,Agent 11,"Authentication, Azure, Password Management, Software Installation",7,Available,5,11,191,0.83,3.77,13.7
+A012,Agent 12,"Active Directory, Authentication, Database, Software Installation",1,Available,8,11,175,0.965,4.69,9.5
+A013,Agent 13,"AWS, Active Directory, Cloud, Password Management",7,Available,7,8,649,0.912,4.18,9.8
+A014,Agent 14,"Active Directory, Cybersecurity, Troubleshooting, Windows",3,Busy,4,6,320,0.861,4.82,15.5
+A015,Agent 15,"Email, Hardware, Microsoft 365, Troubleshooting, VPN",5,Available,2,9,387,0.871,4.8,21.0
+A016,Agent 16,"Authentication, Cloud, Hardware, VPN, Windows",6,Available,2,8,636,0.921,4.36,21.8
+A017,Agent 17,"Azure, Cloud, Troubleshooting, Windows",9,Available,2,7,295,0.924,3.79,16.5
+A018,Agent 18,"Active Directory, Email, Microsoft 365, SQL, Troubleshooting",8,Available,6,10,194,0.795,4.74,20.6
+A019,Agent 19,"Active Directory, Cloud, DNS, Hardware, Windows",2,Available,6,8,238,0.965,3.83,9.4
+A020,Agent 20,"Cybersecurity, Database, Microsoft 365, Networking, VPN",7,Available,0,12,307,0.82,4.79,12.2
+A021,Agent 21,"Cybersecurity, Email, Password Management, Windows",5,Available,6,8,629,0.846,3.54,20.2
+A022,Agent 22,"Azure, Database, Networking, SQL",7,Available,3,10,526,0.78,4.8,15.1
+A023,Agent 23,"Authentication, Azure, Microsoft 365, SQL, VPN, Windows",7,Available,4,11,276,0.864,4.82,17.2
+A024,Agent 24,"Cybersecurity, DNS, Hardware, Microsoft 365, Software Installation, VPN, Windows",5,Available,9,10,320,0.915,3.81,10.0
+A025,Agent 25,"Authentication, Hardware, Password Management, SQL, Troubleshooting",3,Available,0,11,189,0.936,3.81,19.1
+A026,Agent 26,"Azure, Cloud, Cybersecurity, Database, Software Installation, Windows",9,Available,3,9,159,0.923,3.83,12.0
+A027,Agent 27,"DNS, Password Management, Software Installation, Troubleshooting",7,Available,5,9,505,0.792,4.67,12.8
+A028,Agent 28,"AWS, Hardware, SQL, Troubleshooting, Windows",8,Available,2,7,109,0.858,4.44,19.0
+A029,Agent 29,"Authentication, Cloud, Cybersecurity, Networking, Password Management, VPN",5,Available,5,9,414,0.848,4.73,11.2
+A030,Agent 30,"AWS, Active Directory, Authentication, Networking",1,Available,1,7,236,0.828,4.16,8.7
